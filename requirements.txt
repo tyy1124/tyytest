@@ -1,5 +1,13 @@
-flask
-flask_sqlalchemy
-flask_mail
-mariadb
+Flask
+Flask-SQLAlchemy
+Flask-Mail
 gunicorn
+PyMySQL
+SQLAlchemy
+Jinja2
+Werkzeug
+itsdangerous
+click
+blinker
+greenlet
+mariadb
