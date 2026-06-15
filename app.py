@@ -29,7 +29,7 @@ app.config['SQLALCHEMY_DATABASE_URI'] = (
     "lqc98silaqtcfban@"
     "thzz882efnak0xod.cbetxkdyhwsb.us-east-1.rds.amazonaws.com:"
     "3306/"
-    "v5xeaz9nmbsecm0u"
+    "v5xeaz9nmbsecw0u"
 )
 
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
