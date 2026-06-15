@@ -1,0 +1,3 @@
+heroku buildpacks:clear # to clear previous configs
+heroku buildpacks:add --index 1 heroku-community/apt # to enable heroku build packages in Aptfile
+heroku buildpacks:add --index 2 heroku/python # to install python libs in requirement.txt 
