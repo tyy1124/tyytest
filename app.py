@@ -14,7 +14,7 @@ app.secret_key = "myscretkey"
 #保存一天登入資訊
 app.permanent_session_lifetime = timedelta(days=1)
 
-
+#寄驗證信設定
 app.config['MAIL_SERVER']='smtp.gmail.com'
 app.config['MAIL_PORT'] = 465
 app.config['MAIL_USERNAME'] = 'a121347243@gmail.com'
@@ -22,7 +22,7 @@ app.config['MAIL_PASSWORD'] = 'pkex ttmj besm xzsk'
 app.config['MAIL_USE_TLS'] = False
 app.config['MAIL_USE_SSL'] = True
 
-
+#設定連接資料庫
 app.config['SQLALCHEMY_DATABASE_URI'] = (
     "mariadb+mariadbconnector://"
     "dto7amaxvy0j6fbs:"
@@ -36,6 +36,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 
+#建立表格
 class User(db.Model):
     __tablename__ = "user_data"
 
@@ -53,7 +54,7 @@ mail = Mail(app)
 @app.route("/assets/<path:filename>")
 def assets(filename):
     return send_from_directory("static/assets", filename)
-
+#驗證信寄送
 def send_mail(email):
         
     code = str(random.randint(100000, 999999))
@@ -181,22 +182,33 @@ def register():
 def register_success():
         return render_template('login.html') 
     
-#會員主頁    
+#會員主頁
 @app.route("/home")
 def home():
     return render_template("home.html")
 
+
 #個人資料
 @app.route("/personal_information")
 def personal_information():
+    account = session.get("account_login")
+
+    if not account:
+        return redirect(url_for("login"))
+
+    user = User.query.filter_by(帳號=account).first()
+
+    if not user:
+        return redirect(url_for("login"))
+
     return render_template(
         "personal_information.html",
-        account=session.get("account_login"),
-        user_name=session.get("user_name_login"),
-        email=session.get("email_login"))
+        account=user.帳號,
+        user_name=user.姓名,
+        email=user.email
+    )
 
-#剪刀石頭布
-#清除資料
+#剪刀石頭布 清除資料
 @app.route("/rock_paper_scissors")
 def rock_paper_scissors():
     session.pop("rps_win", None)
@@ -216,7 +228,8 @@ def rock_paper_scissors():
         tie=session["rps_tie"],
         lose=session["rps_lose"]
     )
-#剪刀石頭布
+
+#剪刀石頭布頁面
 @app.route("/rock_paper_scissors_play", methods=["POST"])
 def rock_paper_scissors_play():
     user_choice = request.form.get("user_choice")
@@ -257,6 +270,7 @@ def rock_paper_scissors_play():
         tie=session["rps_tie"],
         lose=session["rps_lose"]
     )
+
 
 #主程式
 if __name__ == "__main__":
